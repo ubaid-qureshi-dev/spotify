@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
+  <title>Spotify — Web Player clone </title>
+  <link rel="icon" type="image/svg+xml" href="assets/svg/Spotify-Logo.wine.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Spotify home"><img src="assets/svg/Spotify-Logo.wine.svg" alt="Spotify"></a>
+    <button class="home-button" aria-label="Home"><img src="assets/svg/home.svg" alt=""></button>
+    <label class="search-bar"><img src="assets/svg/search.svg" alt=""><input id="search" type="search" placeholder="What do you want to play?" autocomplete="off"><span class="search-hint">Search your library</span></label>
+    <div class="top-actions"><button class="premium-btn">Explore Premium</button><button class="install-btn"><img src="assets/svg/download.svg" alt=""> Install App</button><span class="top-divider"></span><button class="profile" aria-label="Profile">U</button></div>
+  </header>
+  <main class="app-shell">
+    <aside class="sidebar">
+      <div class="library-heading"><div><img src="assets/svg/playlist.svg" alt=""><strong>Your Library</strong></div><button id="add-url" class="icon-button" title="Add an audio URL" aria-label="Add a song by URL"><img src="assets/svg/plus.svg" alt=""></button></div>
+      <div class="filters"><button class="filter active">Playlists</button><button class="filter">Artists</button></div>
+      <div class="library-search"><img src="assets/svg/search.svg" alt=""><span>Recently added</span></div>
+      <nav class="playlist-list" aria-label="Your playlists">
+        <button class="playlist-link active" data-folder="songs/cs"><span class="playlist-art art-green">♫</span><span><b>Happy Hits</b><small>Playlist · Ubaid</small></span></button>
+        <button class="playlist-link" data-folder="songs/ncs"><span class="playlist-art art-purple">♫</span><span><b>Daily Mix</b><small>Playlist · Ubaid</small></span></button>
+        <button class="playlist-link" data-folder="all"><span class="playlist-art art-blue">♫</span><span><b>All songs</b><small>Playlist · Ubaid</small></span></button>
+      </nav>
+      <div class="sidebar-note">Your local music library</div>
+    </aside>
+    <section class="content" aria-label="Music library">
+      <div class="content-scroll">
+        <div class="browse-pills"><button class="pill active">All</button><button class="pill">Music</button><button class="pill">Podcasts</button></div>
+        <section class="welcome"><p class="eyebrow">YOUR MUSIC, YOUR WAY</p><h1>Good evening</h1><p>Pick a playlist and press play.</p></section>
+        <div id="quick-play" class="quick-grid" aria-label="Your playlists"></div>
+        <section class="playlist-section">
+          <div class="section-heading"><div><p class="eyebrow">MADE FOR YOU</p><h2 id="playlist-title">Happy Hits</h2></div><button id="shuffle" class="text-button">Shuffle play</button></div>
+          <p id="playlist-description" class="section-description">Your local tracks, ready to play.</p>
+          <div id="track-list" class="track-list" aria-live="polite"></div>
+          <p id="empty-state" class="empty-state" hidden>No audio files found. Add MP3, M4A, OGG, WAV, or FLAC files to a folder inside <code>songs/</code>.</p>
+        </section>
+        <footer class="page-footer">Play audio files you own or have permission to use. External audio links must allow playback from this page.</footer>
+      </div>
+    </section>
+  </main>
+  <footer class="player" aria-label="Audio player">
+    <div class="now-playing"><div class="now-art">♫</div><div class="now-copy"><strong id="now-title">Choose a song</strong><span id="now-artist">Your library</span></div><button id="like-current" class="heart" aria-label="Like song">♡</button></div>
+    <div class="player-center"><div class="transport"><button id="previous" class="player-icon" aria-label="Previous"><img src="assets/svg/prevbtn.svg" alt=""></button><button id="play" class="play-toggle" aria-label="Play"><img src="assets/svg/playbtn.svg" alt=""></button><button id="next" class="player-icon" aria-label="Next"><img src="assets/svg/nextbtn.svg" alt=""></button></div><div class="timeline"><span id="current-time">0:00</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek"><span id="total-time">0:00</span></div></div>
+    <div class="player-right"><button id="volume-icon" class="player-icon" aria-label="Mute"><img src="assets/svg/volume.svg" alt=""></button><input id="volume" type="range" min="0" max="100" value="80" aria-label="Volume"></div>
+  </footer>
+  <audio id="audio" preload="metadata"></audio>
+  <input id="file-picker" type="file" accept="audio/*" multiple hidden>
+  <dialog id="url-dialog"><form method="dialog" id="url-form"><button class="dialog-close" value="cancel" aria-label="Close">×</button><h2>Add audio from a URL</h2><p>Use a direct audio file link that permits playback here.</p><label>Song title<input id="url-title" placeholder="Song title" required></label><label>Audio URL<input id="url-value" type="url" placeholder="https://example.com/song.mp3" required></label><div class="dialog-actions"><button class="filter" value="cancel">Cancel</button><button id="url-submit" class="green-button" value="default">Add song</button></div></form></dialog>
+  <script src="script.js"></script>
+</body>
+</html>

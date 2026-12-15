@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg"  viewBox="38 33 29 34" width="15px" height="19.33px">
+  <!-- Background tightly fitting the icon -->
+  <!-- <rect x="38" y="33" width="29" height="34" fill="#0d0d0d"/> -->
+  
+  <!-- Icon Group -->
+  <g fill="none" stroke="#b3b3b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- First vertical line -->
+    <line x1="41" y1="36" x2="41" y2="64" />
+    
+    <!-- Second vertical line -->
+    <line x1="49" y1="36" x2="49" y2="64" />
+    
+    <!-- Stylized 'D' or half-arrow shape -->
+    <path d="M 57,36 L 57,64 L 64,64 L 64,43 Z" />
+  </g>
+</svg>
